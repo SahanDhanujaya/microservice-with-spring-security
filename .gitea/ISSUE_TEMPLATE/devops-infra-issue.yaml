@@ -1,0 +1,71 @@
+name: "DevOps / Infrastructure Issue"
+description: "Track CI/CD, deployment, infra or resource-related tasks"
+title: "[DevOps] <Short Title>"
+labels: ["Issue", "DevOps", "Priority/Low"]
+assignees: []
+
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 📝 Summary
+      description: Briefly describe the task (infra change, pipeline fix, monitoring, server configuration setup, etc.)
+      placeholder: "Example: Fix CI pipeline failing due to missing secrets"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: ⚙️ Task Type
+      description: Select the type of DevOps/Infra task
+      options:
+        - Deployment
+        - CI/CD Pipeline
+        - Server/Infra Configuration
+        - Monitoring / Alerting
+        - Security / Risk & Compliance
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 📖 Description
+      description: Provide more details on the issue or task
+      placeholder: |
+        - Current state:
+        - Desired state:
+        - Risks/impact:
+
+  - type: checkboxes
+    id: acceptance_criteria
+    attributes:
+      label: ✅ Acceptance Criteria
+      options:
+        - label: Identified the problem domain
+        - label: Config updated / pipeline working
+        - label: Deployment verified
+        - label: Monitoring in place
+        - label: Documentation updated
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_notes
+    attributes:
+      label: 📂 Technical Notes
+      description: Add system/infra notes and rollback plans
+      placeholder: |
+        - Systems/servers affected:
+        - Dependencies (DB, API, external services):
+        - Rollback plan:
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 🔗 References
+      description: Related issues, PRs, runbooks or infra documentation
+      placeholder: |
+        - Related Issues/PRs: #
+        - Runbooks / infra docs:

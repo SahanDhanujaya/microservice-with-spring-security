@@ -1,0 +1,34 @@
+name: Build and Run ERP Pizza React in Docker
+on:
+  push:
+    branches:
+      - release/*
+
+jobs:
+  build-and-run:
+    runs-on: internal
+    container:
+      image: dspchathuranga/gitea-runner # Docker CLI and NodeJs inside the container
+      options: --privileged # needed to run Docker-in-Docker
+    steps:
+      # 1️⃣ Checkout the repository
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Set up Docker (Docker-in-Docker)
+      - name: Set up Docker
+        run: |
+          docker info && node -v && npm -v && docker --version && docker-compose --version
+
+      # 3️⃣ Build Docker image for Next.js
+      - name: Build Docker image
+        run: |
+          docker build -t erp-pizza-react-qa .
+      # 4️⃣ Run the container
+      - name: Run React C Brain Solution ERP Pizza container (erp-pizza-react)
+        run: |
+          docker-compose -f docker-compose.qa.yaml up -d
+      #          docker run -d --name erp-pizza-react-qa --network proxy erp-pizza-react-qa
+      # 5️⃣ Verify container is running
+      - name: List running containers
+        run: docker ps
