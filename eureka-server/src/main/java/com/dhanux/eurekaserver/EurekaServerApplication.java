@@ -1,4 +1,4 @@
-package com.cbrain.eurekaserver;
+package com.dhanux.eurekaserver;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
