@@ -12,5 +12,5 @@ import java.util.List;
  */
 public interface StoreRepository extends MongoRepository<Store, String> {
     Store findByStoreAdmin(Long adminId);
-
+    List<Store> findByEmployeeIdsContaining(String id);
 }

@@ -1,6 +1,8 @@
 package com.dhanux.storeservice.service;
 
+import com.dhanux.storeservice.dto.EmployeeDto;
 import com.dhanux.storeservice.exception.StoreException;
+import com.dhanux.storeservice.model.Employee;
 import com.dhanux.storeservice.model.Store;
 
 import java.util.List;
@@ -25,4 +27,8 @@ public interface StoreService {
 
     // api/store/{storeId}/moderate?action=APPROVED -> block/unblock
     Store moderateStore(String storeId, String action) throws StoreException;
+
+    Employee addEmployeeToStore(Employee employee) throws StoreException;
+
+    List<Employee> getEmployeesByStoreId(String storeId) throws StoreException;
 }

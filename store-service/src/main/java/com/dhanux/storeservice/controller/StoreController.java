@@ -1,8 +1,11 @@
 package com.dhanux.storeservice.controller;
 
 import java.util.List;
+
+import com.dhanux.storeservice.dto.EmployeeDto;
 import com.dhanux.storeservice.dto.StoreDto;
 import com.dhanux.storeservice.exception.StoreException;
+import com.dhanux.storeservice.model.Employee;
 import com.dhanux.storeservice.model.Store;
 import com.dhanux.storeservice.response.StoreResponse;
 import com.dhanux.storeservice.service.StoreService;
@@ -25,7 +28,6 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class StoreController {
     /**
-     * api/store/admin -> get -> get store created by current admin
      * api/store/employee -> get -> get store assigned to current employee
      * api/store/{storeId}/employee/list -> get -> get all employees assigned to a store can be accessed by ROLE_STORE_ADMIN, ROLE_BRANCH_MANAGER
      * api/store/add/employee -> post -> assign employee to store can be accessed by ROLE_STORE_ADMIN, ROLE_BRANCH_MANAGER
@@ -70,6 +72,12 @@ public class StoreController {
         } catch (StoreException e) {
             throw new RuntimeException(e);
         }
+        if (createdStore == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new StoreResponse<>("Failed to create store",
+                            null, HttpStatus.BAD_REQUEST));
+        }
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new StoreResponse<>(
                         "Store created successfully",
@@ -84,6 +92,11 @@ public class StoreController {
             throws StoreException
     {
         Store store = storeService.getStoreById(id);
+        if (store == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new StoreResponse<>("Store not found",
+                            null, HttpStatus.NOT_FOUND));
+        }
         return ResponseEntity.ok(new StoreResponse<>("Store details fetched",
                 modelMapper.map(store, StoreDto.class), HttpStatus.OK));
     }
@@ -96,6 +109,11 @@ public class StoreController {
             throws StoreException
     {
         Store updated = storeService.updateStore(id, modelMapper.map(storeDto, Store.class));
+        if (updated == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new StoreResponse<>("Store not found",
+                            null, HttpStatus.NOT_FOUND));
+        }
         return ResponseEntity.ok(new StoreResponse<>("Store updated successfully",
                 modelMapper.map(updated, StoreDto.class), HttpStatus.OK));
     }
@@ -105,6 +123,11 @@ public class StoreController {
     public ResponseEntity<StoreResponse<String>> deleteStore(@PathVariable String id)
             throws StoreException
     {
+        if (id == null || id.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new StoreResponse<>("Store ID cannot be null or empty",
+                            null, HttpStatus.BAD_REQUEST));
+        }
         storeService.deleteStore(id);
         return ResponseEntity.ok(new StoreResponse<>("Store deleted successfully",
                 id, HttpStatus.OK));
@@ -116,6 +139,11 @@ public class StoreController {
             throws StoreException
     {
         Store stores = storeService.getStoreByStoreAdmin(adminId);
+        if (stores == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new StoreResponse<>("No stores found for this admin",
+                            null, HttpStatus.NOT_FOUND));
+        }
         return ResponseEntity.ok(new StoreResponse<>("Admin stores fetched",
                 modelMapper.map(stores, StoreDto.class), HttpStatus.OK));
     }
@@ -126,6 +154,11 @@ public class StoreController {
             throws StoreException
     {
         Store store = storeService.getStoreByStoreAdmin(employeeId);
+        if (store == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new StoreResponse<>("No store assigned to this employee",
+                            null, HttpStatus.NOT_FOUND));
+        }
         return ResponseEntity.ok(new StoreResponse<>("Employee stores fetched",
                 modelMapper.map(store, StoreDto.class), HttpStatus.OK));
     }
@@ -137,9 +170,53 @@ public class StoreController {
             @RequestParam String action) throws StoreException
     {
         Store store = storeService.moderateStore(storeId, action);
+        if (store == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new StoreResponse<>("Invalid action or store not found",
+                            null, HttpStatus.BAD_REQUEST));
+        }
         return ResponseEntity.ok(new StoreResponse<>("Store status updated to " + action,
                 modelMapper.map(store, StoreDto.class), HttpStatus.OK));
     }
 
+    @PostMapping("/add/employee")
+    @PreAuthorize("hasAnyRole('STORE_MANAGER', 'BRANCH_MANAGER')")
+    public ResponseEntity<EmployeeDto> addEmployeeToStore(
+            @RequestBody EmployeeDto employeeDto
+    )
+    {
+        Employee employee = null;
+        try {
+            employee = storeService.addEmployeeToStore(modelMapper.map(employeeDto, Employee.class));
+        } catch (StoreException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).
+                    body(null);
+        }
+        if (employee == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).
+                    body(null);
+        }
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(modelMapper.map(employee, EmployeeDto.class));
+    }
+
+    @GetMapping("/{storeId}/employee/list")
+    @PreAuthorize("hasAnyRole('STORE_MANAGER', 'BRANCH_MANAGER')")
+    public ResponseEntity<List<EmployeeDto>> getEmployeesByStore(@PathVariable String storeId) {
+        List<Employee> employeesByStore = null;
+        try {
+            employeesByStore = storeService.getEmployeesByStoreId(storeId);
+        } catch (StoreException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+
+        // Map the entities to DTOs regardless of whether the list is empty or not
+        List<EmployeeDto> employeeDtos = employeesByStore.stream()
+                .map(employee -> modelMapper.map(employee, EmployeeDto.class))
+                .toList();
+
+        // Return 200 OK with the list (even if empty)
+        return ResponseEntity.ok(employeeDtos);
+    }
 
 }

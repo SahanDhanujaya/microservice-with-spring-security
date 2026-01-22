@@ -22,7 +22,7 @@ public class Store {
     private String id;
     private String brand;
     private Long storeAdmin;
-    private List<Long> employeeIds = new ArrayList<>();
+    private List<String> employeeIds = new ArrayList<>();
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String description;
