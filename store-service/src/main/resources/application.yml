@@ -2,7 +2,7 @@ spring:
   application:
     name: store-service
   mongodb:
-    uri: mongodb+srv://sahandhanujaya18:nR9xBKSBahjwjMGS@cluster0.zbkss1w.mongodb.net/store_db?retryWrites=true&w=majority
+    uri: mongodb+srv://sahandhanujaya18:nR9xBKSBahjwjMGS@cluster-erp.e1dqwi1.mongodb.net/store_db?retryWrites=true&w=majority
 
 
 server:

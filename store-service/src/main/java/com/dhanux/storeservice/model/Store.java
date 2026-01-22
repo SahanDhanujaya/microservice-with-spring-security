@@ -6,7 +6,9 @@ import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.annotation.processing.Generated;
 import java.time.LocalDateTime;
+import java.util.*;
 
 /**
  * @author Dhanujaya(Dhanu)
@@ -20,6 +22,7 @@ public class Store {
     private String id;
     private String brand;
     private Long storeAdmin;
+    private List<Long> employeeIds = new ArrayList<>();
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String description;
