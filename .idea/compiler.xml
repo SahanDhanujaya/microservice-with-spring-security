@@ -9,6 +9,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="auth-service" />
         <module name="category-service" />
+        <module name="inventory-service" />
         <module name="api-gateway" />
         <module name="store-service" />
         <module name="product-service" />
@@ -29,6 +30,7 @@
       <module name="branch-service" options="-parameters" />
       <module name="category-service" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
+      <module name="inventory-service" options="-parameters" />
       <module name="product-service" options="-parameters" />
       <module name="store-service" options="-parameters" />
       <module name="store-service (1)" options="-parameters" />

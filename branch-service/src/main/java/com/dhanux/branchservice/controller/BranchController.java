@@ -107,7 +107,7 @@ public class BranchController {
 
     @DeleteMapping("/{branchId}")
     @PreAuthorize("hasRole('BRANCH_MANAGER')")
-    public ResponseEntity<Void> deleteBranch(
+    public ResponseEntity<BranchResponse<BranchDto>> deleteBranch(
             @PathVariable String branchId)
     {
         try {
@@ -115,6 +115,11 @@ public class BranchController {
         } catch (BranchException e) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(201).body(
+                new BranchResponse<>("Branch deleted successfully",
+                        null,
+                        HttpStatus.OK
+                )
+        );
     }
 }

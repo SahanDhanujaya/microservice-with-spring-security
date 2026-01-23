@@ -45,6 +45,7 @@ public class StoreServiceImpl implements StoreService {
     public Store updateStore(String id, Store storeDetails) throws StoreException {
         Store store = getStoreById(id);
 
+        store.setId(storeDetails.getId());
         store.setBrand(storeDetails.getBrand());
         store.setDescription(storeDetails.getDescription());
         store.setStoreType(storeDetails.getStoreType());

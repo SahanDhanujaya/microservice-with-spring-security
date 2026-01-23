@@ -40,6 +40,7 @@ public class CategoryServiceImpl implements CategoryService {
         } else if (category.getName() == null || category.getName().isEmpty()) {
             throw new CategoryException("Category name cannot be null or empty.");
         }
+        category.setId(id);
         category.setUpdatedAt(LocalDateTime.now());
         return categoryRepository.save(category);
     }

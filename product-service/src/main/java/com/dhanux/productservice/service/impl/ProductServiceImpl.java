@@ -7,6 +7,7 @@ import com.dhanux.productservice.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -36,6 +37,8 @@ public class ProductServiceImpl implements ProductService {
     public Product updateProduct(Product product) throws ProductException {
         // Ensure the product exists before updating to avoid accidental creation
         Product existingProduct = getProductById(product.getId());
+        product.setId(existingProduct.getId());
+        product.setUpdatedAt(LocalDateTime.now());
 
         // Update fields (or just save the whole object if DTO mapping was handled in controller)
         return productRepository.save(product);

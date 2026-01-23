@@ -22,6 +22,6 @@ public class BranchDto {
     private LocalTime closingTime;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String storeIds;
+    private String storeId;
     private String managerId;
 }

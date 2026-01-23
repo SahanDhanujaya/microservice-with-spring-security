@@ -41,6 +41,20 @@ spring:
               filters:
                 - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
 
+            - id: branch-service
+              uri: http://localhost:8086
+              predicates:
+                - Path=/branch-service/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
+
+            - id: inventory-service
+              uri: http://localhost:8087
+              predicates:
+                - Path=/inventory-service/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
+
 server:
     port: 8080
 
