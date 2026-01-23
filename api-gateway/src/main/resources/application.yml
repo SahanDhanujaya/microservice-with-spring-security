@@ -62,6 +62,13 @@ spring:
               filters:
                 - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
 
+            - id: customer-service
+              uri: http://localhost:8089
+              predicates:
+                - Path=/customer-service/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
+
 server:
     port: 8080
 

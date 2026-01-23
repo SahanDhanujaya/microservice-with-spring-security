@@ -10,6 +10,7 @@
         <module name="auth-service" />
         <module name="category-service" />
         <module name="inventory-service" />
+        <module name="customer-service" />
         <module name="api-gateway" />
         <module name="store-service" />
         <module name="product-service" />
@@ -30,6 +31,7 @@
       <module name="auth-service" options="-parameters" />
       <module name="branch-service" options="-parameters" />
       <module name="category-service" options="-parameters" />
+      <module name="customer-service" options="-parameters" />
       <module name="employee-service" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
       <module name="inventory-service" options="-parameters" />
