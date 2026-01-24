@@ -94,10 +94,10 @@ public class CustomerController {
                 ));
     }
 
-    @PutMapping
+    @PutMapping("{id}")
     public ResponseEntity<CustomerResponse<CustomerDto>> updateCustomer (
             @RequestBody @Valid CustomerDto customerDto,
-            @RequestParam String id
+            @PathVariable String id
     ) throws CustomerException {
         Customer customer = customerService.updateCustomer(
                 id,

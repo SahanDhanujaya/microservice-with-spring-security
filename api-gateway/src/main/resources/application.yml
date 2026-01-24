@@ -76,6 +76,13 @@ spring:
               filters:
                 - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
 
+            - id: refund-service
+              uri: http://localhost:8091
+              predicates:
+                - Path=/refund-service/**
+              filters:
+                - AddRequestHeader=X-GATEWAY-KEY, gateway-secret-123
+
 server:
     port: 8080
 

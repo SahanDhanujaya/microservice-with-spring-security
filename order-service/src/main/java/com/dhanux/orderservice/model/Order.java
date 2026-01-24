@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import com.dhanux.orderservice.method.PaymentType;
 import lombok.Data;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
@@ -14,6 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Data
 @Document(collection = "orders")
 public class Order {
+    @Id
     private String id;
     private Double totalAmount;
     private String branchId;
