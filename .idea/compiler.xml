@@ -19,6 +19,7 @@
         <module name="inventory-service" />
         <module name="api-gateway" />
         <module name="store-service" />
+        <module name="shift-report-service" />
         <module name="order-service" />
       </profile>
     </annotationProcessing>
@@ -40,6 +41,7 @@
       <module name="order-service" options="-parameters" />
       <module name="product-service" options="-parameters" />
       <module name="refund-service" options="-parameters" />
+      <module name="shift-report-service" options="-parameters" />
       <module name="store-service" options="-parameters" />
       <module name="store-service (1)" options="-parameters" />
       <module name="store-service (2)" options="-parameters" />
