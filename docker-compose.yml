@@ -1,0 +1,127 @@
+version: "3.8"
+
+x-service-common: &service-common
+  networks:
+    - microservice-network
+  depends_on:
+    - eureka-server
+    - mysqldb
+  deploy:
+    resources:
+      limits:
+        memory: 512M
+  restart: on-failure # Important: restarts the app if the DB isn't ready yet
+  environment:
+    - EUREKA_CLIENT_URL=http://eureka-server:8761/eureka/
+    - SPRING_DATASOURCE_URL=jdbc:mysql://mysqldb:3306/auth_db?createDatabaseIfNotExist=true
+    - SPRING_DATASOURCE_USERNAME=root
+    - SPRING_DATASOURCE_PASSWORD=95334238Sd$
+
+services:
+  mysqldb:
+    image: mysql:latest
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=95334238Sd$
+      - MYSQL_DATABASE=auth_db
+    networks:
+      - microservice-network
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - microservice-network
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_URL=http://eureka-server:8761/eureka/
+    networks:
+      - microservice-network
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "8081:8080"
+    <<: *service-common
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "8082:8080"
+    <<: *service-common
+
+  store-service:
+    build: ./store-service
+    ports:
+      - "8083:8080"
+    <<: *service-common
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "8084:8080"
+    <<: *service-common
+
+  category-service:
+    build: ./category-service
+    ports:
+      - "8085:8080"
+    <<: *service-common
+
+  branch-service:
+    build: ./branch-service
+    ports:
+      - "8086:8080"
+    <<: *service-common
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8087:8080"
+    <<: *service-common
+
+  employee-service:
+    build: ./employee-service
+    ports:
+      - "8088:8080"
+    <<: *service-common
+
+  customer-service:
+    build: ./customer-service
+    ports:
+      - "8089:8080"
+    <<: *service-common
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8090:8080"
+    <<: *service-common
+
+  refund-service:
+    build: ./refund-service
+    ports:
+      - "8091:8080"
+    <<: *service-common
+
+  shift-report-service:
+    build: ./shift-report-service
+    ports:
+      - "8092:8080"
+    <<: *service-common
+
+networks:
+  microservice-network:
+    driver: bridge
