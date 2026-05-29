@@ -1,0 +1,51 @@
+name: "Documentation Issue"
+description: "Report missing, unclear, or outdated documentation"
+title: "[Docs] <Short Title>"
+labels: ["Issue", "Documentation", "Priority/Low"]
+assignees: []
+
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 📖 Summary
+      description: What needs to be added, updated, or clarified in the documentation?
+      placeholder: "Example: API authentication steps are missing in developer docs"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: 📂 Impact
+      description: Select the documentation areas affected
+      options:
+        - label: Developer docs
+        - label: API docs
+        - label: User guides
+        - label: Technical diagrams
+        - label: Runbooks / Operations
+        - label: Finance docs
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acceptance_criteria
+    attributes:
+      label: ✅ Acceptance Criteria
+      options:
+        - label: Request approved by the Management
+        - label: Docs updated / created
+        - label: Reviewed & approved
+        - label: Linked in repo/wiki
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 🔗 References
+      description: Provide related issues, PRs, or current documentation links
+      placeholder: |
+        - Related Issues/PRs: #
+        - Current docs link:

@@ -1,0 +1,45 @@
+name: "Development Issue"
+description: "Simple issue template for development tasks"
+title: "[Dev] <Short Title>"
+labels: ["Development"]
+assignees: []
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 📖 Description
+      placeholder: What needs to be done?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 🎯 Type
+      options:
+        - Feature
+        - Bug
+        - Enhancement
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 🚦 Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+      
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: 📖 Acceptance Criteria
+    validations:
+      required: true
+

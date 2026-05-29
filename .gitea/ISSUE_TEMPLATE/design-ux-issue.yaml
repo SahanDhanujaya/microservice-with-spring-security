@@ -1,0 +1,47 @@
+name: "Design / UX Issue"
+description: "Report UI/UX feedback or design updates"
+title: "[UX] <Short Title>"
+labels: ["Issue", "UX", "Design", "Priority/Low"]
+assignees: []
+
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 🎨 Summary
+      description: Describe the UI/UX issue or design requirement.
+      placeholder: "Example: Button alignment is off on mobile screens"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 🔍 Details
+      description: Provide details about the current behavior, reported UX, and suggested update.
+      placeholder: |
+        - Current design/behavior:
+        - Reported UX:
+        - Suggested update:
+        - Screenshots / wireframes:
+
+  - type: checkboxes
+    id: acceptance_criteria
+    attributes:
+      label: ✅ Acceptance Criteria
+      options:
+        - label: Identified the required design
+        - label: Design approved
+        - label: Implemented correctly
+        - label: Usability tested
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 🔗 References
+      description: Add design mockups, Figma links, related issues or PRs
+      placeholder: |
+        - Design mockups / Figma:
+        - Related Issues/PRs: #

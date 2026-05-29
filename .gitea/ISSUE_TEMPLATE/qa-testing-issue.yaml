@@ -1,0 +1,68 @@
+name: "QA / Testing Issue"
+description: "Log a bug, test case, or QA task"
+title: "[QA] <Short Title>"
+labels: ["Issue", "QA", "Priority/Low"]
+assignees: []
+
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 🐞 Bug Summary / Test Case
+      description: Briefly describe the bug or test case.
+      placeholder: "Example: Login button not working on mobile"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 🧪 Steps to Reproduce / Test
+      description: Provide steps to reproduce the bug or execute the test case.
+      placeholder: |
+        1. Step 1
+        2. Step 2
+        3. Step 3
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: 🔍 Expected vs Actual
+      description: What was expected vs what actually happened?
+      placeholder: |
+        - Expected:
+        - Actual:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acceptance_criteria
+    attributes:
+      label: ✅ Acceptance Criteria
+      options:
+        - label: Bug identified
+        - label: Bug reproduced & fixed / Test executed
+        - label: Test case documented
+        - label: Regression verified
+        - label: Report shared
+    validations:
+      required: true
+
+  - type: textarea
+    id: test_notes
+    attributes:
+      label: 📂 Test Notes
+      description: Add any environment details, test data, or evidence.
+      placeholder: |
+        - Environment (e.g., UAT, Staging, Prod):
+        - Data/Users used:
+        - Logs/Screenshots:
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 🔗 References
+      description: Related issues, PRs, or test documentation
+      placeholder: |
+        - Related Issues/PRs: #
+        - Test plan / docs:
